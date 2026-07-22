@@ -1,0 +1,182 @@
+{
+    "daily_keyword_settings": {
+        "focus_area": "Game Development (BGM & SFX)",
+        "prompt_template": "You are a professional audio director specializing in providing sound effects and music for game development teams. Please randomly give me 1 English word or simple phrase. This keyword must be highly practical and valuable for game developers.",
+        "categories": {
+            "genres": ["cyberpunk", "fantasy", "retro-8bit", "space-opera", "horror", "anime", "roguelike", "steampunk", "pixel-art"],
+            "sfx_categories": ["magic", "explosion", "sword-slash", "UI-click", "footstep", "laser", "monster", "sci-fi-ui", "weapon", "ambient-sound"],
+            "moods_scenes": ["battle", "boss-fight", "tension", "puzzle", "dungeon", "level-up", "game-over", "victory", "cinematic-hit"],
+            "styles": ["orchestral", "chiptune", "dark-synth", "industrial", "ambient", "metal", "tribal", "electronic"]
+        },
+        "banned_keywords": [
+            "wedding", "corporate", "presentation", "vlog", "happy", "sad", "lofi", "piano", "guitar", "epic", 
+            "music", "sound", "sfx", "background", "pop", "rock", "jazz"
+        ],
+        "backup_keywords": [
+            "chiptune", "boss-fight", "sci-fi-ui", "magical-spell", "retro-8bit", "cyberpunk", "monster-growl", "dungeon-ambient"
+        ]
+    },
+    "controlled_game_taxonomy": [
+        {
+            "category_name": "🕹️ 系統 UI 與遊戲操作 (System & UI)",
+            "tags": [
+                {
+                    "id": "ui_click",
+                    "preferred_zh": "UI點擊",
+                    "aliases": ["介面點擊", "按鈕點擊", "UI Click", "Button Click", "UIクリック", "ボタンクリック", "決定音", "點擊音", "按鍵", "觸碰", "tap"]
+                },
+                {
+                    "id": "ui_cancel",
+                    "preferred_zh": "UI取消",
+                    "aliases": ["介面返回", "關閉選單", "UI Cancel", "Cancel Sound", "キャンセル音", "戻る音", "返回", "取消"]
+                },
+                {
+                    "id": "ui_warning",
+                    "preferred_zh": "系統警告",
+                    "aliases": ["錯誤提示", "報警音", "System Warning", "Error Alert", "警告音", "アラート", "エラー音", "危險", "警告", "叮咚"]
+                },
+                {
+                    "id": "ui_countdown",
+                    "preferred_zh": "倒數計時",
+                    "aliases": ["限時滴答", "計時器", "Countdown", "Timer Tick", "カウントダウン", "時間限制", "滴答聲", "限時"]
+                },
+                {
+                    "id": "ui_transition",
+                    "preferred_zh": "介面轉場",
+                    "aliases": ["選單切換", "畫面過渡", "UI Transition", "画面切り替え", "トランジション", "滑過", "切頁"]
+                }
+            ]
+        },
+        {
+            "category_name": "🏅 玩家成長與回饋 (Feedback & States)",
+            "tags": [
+                {
+                    "id": "state_level_up",
+                    "preferred_zh": "等級提升",
+                    "aliases": ["升級音效", "人物升級", "Level Up", "Rank Up", "レベルアップ", "提振", "角色成長", "升等"]
+                },
+                {
+                    "id": "state_mission_clear",
+                    "preferred_zh": "任務達成",
+                    "aliases": ["關卡過關", "勝利音效", "Quest Clear", "Stage Clear", "Victory", "クエストクリア", "ステージクリア", "勝利", "成功", "完工"]
+                },
+                {
+                    "id": "state_game_over",
+                    "preferred_zh": "遊戲結束",
+                    "aliases": ["任務失敗", "關卡失敗", "Game Over", "Mission Failed", "ゲームオーバー", "ミッション失敗", "死亡畫面", "失敗"]
+                },
+                {
+                    "id": "state_loot",
+                    "preferred_zh": "道具拾取",
+                    "aliases": ["撿東西", "獲得金幣", "Item Looting", "Get Item", "アイテム獲得", "コイン獲得", "拾取", "撿起", "入包"]
+                },
+                {
+                    "id": "state_equip",
+                    "preferred_zh": "裝備更換",
+                    "aliases": ["穿戴防具", "更換武器", "Gear Equip", "Weapon Change", "装備変更", "武器装着", "換裝", "穿上"]
+                }
+            ]
+        },
+        {
+            "category_name": "⚔️ 戰鬥動作與打擊 (Combat & Physics)",
+            "tags": [
+                {
+                    "id": "combat_slash",
+                    "preferred_zh": "刀劍揮砍",
+                    "aliases": ["近戰斬擊", "武器揮動", "Sword Slash", "Melee Attack", "Swoosh", "斬撃音", "近接攻撃", "揮刀", "砍中", "冷兵器"]
+                },
+                {
+                    "id": "combat_strike",
+                    "preferred_zh": "鈍器打擊",
+                    "aliases": ["重拳肉搏", "棍棒敲擊", "Blunt Hit", "Punch Impact", "打撃音", "殴打", "重擊", "揍人", "打擊感"]
+                },
+                {
+                    "id": "combat_gunfire",
+                    "preferred_zh": "槍械開火",
+                    "aliases": ["射擊開槍", "熱兵器", "Gunfire", "Shoot", "銃撃音", "発砲音", "開槍", "手槍", "步槍", "射擊"]
+                },
+                {
+                    "id": "combat_laser",
+                    "preferred_zh": "雷射射擊",
+                    "aliases": ["光束能量彈", "雷射槍", "Laser Shoot", "Blaster", "Swoosh", "レーザー射撃", "光線銃", "科幻射擊"]
+                },
+                {
+                    "id": "combat_hit_hurt",
+                    "preferred_zh": "受擊反饋",
+                    "aliases": ["受傷叫聲", "被揍回饋", "Hurt Sound", "Hit Reaction", "被ダメージ音", "うめき声", "受傷", "痛覺", "挨打"]
+                },
+                {
+                    "id": "combat_critical",
+                    "preferred_zh": "暴擊傷害",
+                    "aliases": ["弱點攻擊", "致命一擊", "Critical Hit", "Weakness Strike", "クリティカルヒット", "會心一擊", "爆頭"]
+                },
+                {
+                    "id": "combat_explosion",
+                    "preferred_zh": "爆炸轟鳴",
+                    "aliases": ["爆破轟炸", "Bomb Blast", "Explosion", "爆発音", "グレネード", "手榴彈", "炸裂"]
+                }
+            ]
+        },
+        {
+            "category_name": "🔮 魔法與奇幻技能 (Magic & Skills)",
+            "tags": [
+                {
+                    "id": "magic_fire",
+                    "preferred_zh": "火焰魔法",
+                    "aliases": ["火球術", "燃燒烘烤", "Fire Spell", "Fireball", "火属性魔法", "ファイア", "火燒", "烈焰"]
+                },
+                {
+                    "id": "magic_ice",
+                    "preferred_zh": "冰凍魔法",
+                    "aliases": ["結冰凍結", "冰封碎裂", "Ice Spell", "Freeze", "氷属性魔法", "フリーズ", "冰霜", "凍僵"]
+                },
+                {
+                    "id": "magic_lightning",
+                    "preferred_zh": "雷電魔法",
+                    "aliases": ["電擊閃電", "雷劈", "Lightning Spell", "Thunderbolt", "雷属性魔法", "サンダー", "感電", "電麻"]
+                },
+                {
+                    "id": "magic_heal",
+                    "preferred_zh": "治癒回復",
+                    "aliases": ["聖光加血", "生命恢復", "Healing Spell", "Hp Recovery", "回復魔法", "ヒール", "恢復", "補血"]
+                },
+                {
+                    "id": "magic_buff",
+                    "preferred_zh": "增益狀態",
+                    "aliases": ["能力提升", "加強狀態", "Buff Sound", "Power Up", "バフ音", "強化ステータス", "強化", "狂暴"]
+                }
+            ]
+        },
+        {
+            "category_name": "🌌 環境底噪與長時長氛圍 (Ambient & Atmosphere)",
+            "tags": [
+                {
+                    "id": "ambient_drone",
+                    "preferred_zh": "環境底噪",
+                    "aliases": ["嗡嗡聲", "背景音", "Drone", "Ambient", "環境音", "底噪", "空間感", "持續音"]
+                },
+                {
+                    "id": "ambient_scifi",
+                    "preferred_zh": "科幻氛圍",
+                    "aliases": ["太空", "星際", "Sci-Fi Ambient", "Deep Space", "宇宙", "未來感", "星空"]
+                },
+                {
+                    "id": "ambient_nature",
+                    "preferred_zh": "自然氣候",
+                    "aliases": ["風吹", "雨聲", "水流", "Nature", "Weather", "雨落雷鳴", "森林"]
+                },
+                {
+                    "id": "ambient_horror",
+                    "preferred_zh": "詭譎氛圍",
+                    "aliases": ["恐怖背景", "懸疑", "Horror Ambient", "Creepy", "地牢", "幽暗"]
+                },
+                {
+                    "id": "ambient_machine",
+                    "preferred_zh": "機械運作",
+                    "aliases": ["引擎聲", "工廠", "Machine Loop", "Engine", "齒輪旋轉", "發電機"]
+                }
+            ]
+        }
+    ],
+    "human_keywords": ["click", "magic", "explode", "sword", "laser", "hit", "ui", "retro", "ambient"]
+}

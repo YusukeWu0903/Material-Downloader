@@ -1,0 +1,15 @@
+[theme]
+# 強制使用深色為基底
+base="dark"
+
+# 主要背景顏色 (設定為深邃的深藍黑色，非常適合你的 FUI 風格)
+backgroundColor="#0a0e17"
+
+# 次要背景顏色 (例如側邊欄的底色)
+secondaryBackgroundColor="#111827"
+
+# 主要文字顏色 (亮灰色/白色)
+textColor="#e0e0e0"
+
+# 主要強調色 (例如你的原生按鈕外框、進度條顏色，使用科技感水藍色)
+primaryColor="#00f3ff"

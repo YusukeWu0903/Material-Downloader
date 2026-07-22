@@ -1,0 +1,18 @@
+# 忽略虛擬環境 (檔案太多太碎，不需要上傳)
+venv/
+__pycache__/
+
+# 忽略機密設定檔 (包含 VIP Cookie，絕對不能外洩！)
+Envato_Library/settings.json
+
+# 忽略龐大的實體資料與暫存檔 (這些在每一台新電腦上都應該重新建立)
+Envato_Library/Audio/
+Envato_Library/Logs/
+Envato_Library/music_library.db
+Envato_Library/music_library.db-wal
+Envato_Library/music_library.db-shm
+Envato_Library/*.log
+Envato_Library/*.lock
+Envato_Library/progress.json
+Envato_Library/scheduler.pid
+Envato_Library/scheduler_state.txt
