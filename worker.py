@@ -483,7 +483,7 @@ def process_sfx_item(item, conn):
     title = item.get("title", "未命名").replace("/", "_").replace("\\", "_")
     
     cursor = conn.cursor()
-    cursor.execute('SELECT id FROM music WHERE id = ?', (f"{item_id}_0",))
+    cursor.execute('SELECT id FROM music WHERE id = ?', (item_id,))
     if cursor.fetchone():
         print(f"⏭️ [跳過] 資料庫已存在該音效包: {title}")
         return "EXISTED" 
@@ -868,10 +868,7 @@ if __name__ == "__main__":
                     item_id = item.get("id")
                     cursor = db_conn.cursor()
                     
-                    if target_category == "music":
-                        cursor.execute('SELECT id FROM music WHERE id = ?', (item_id,))
-                    else:
-                        cursor.execute('SELECT id FROM music WHERE id = ?', (f"{item_id}_0",))
+                    cursor.execute('SELECT id FROM music WHERE id = ?', (item_id,))
                         
                     if cursor.fetchone():
                         consecutive_existed_count += 1
