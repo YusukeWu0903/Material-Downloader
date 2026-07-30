@@ -1,0 +1,9 @@
+streamlit
+pandas
+requests
+google-genai
+tensorflow
+tensorflow-hub
+librosa
+soundfile
+pydub
