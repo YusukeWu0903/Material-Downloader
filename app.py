@@ -549,10 +549,14 @@ with col_log:
     """, unsafe_allow_html=True)
 
 st.write("")
+st.markdown("<div style='margin-top: 25px;'></div>", unsafe_allow_html=True)
+st.markdown(f"<div style='color:#4DB8FF; font-size:13px; font-weight:bold; margin-bottom: 8px; letter-spacing: 1px;'>📂 CATEGORY_SELECT // {t['select_type']}</div>", unsafe_allow_html=True)
+
 selected_tab_val = st.segmented_control(
     t["select_type"], 
     options=[t["tab_sfx"], t["tab_music"]], 
     default=t["tab_sfx"], 
+    label_visibility="collapsed",  # 👈 隱藏預設擠在一起的小標題
     key="nav_tab"
 )
 
