@@ -551,15 +551,15 @@ with col_log:
 st.write("")
 selected_tab_val = st.segmented_control(
     t["select_type"], 
-    options=[t[" tab_sfx"], t[" tab_music"]], 
-    default=t[" tab_sfx"], 
+    options=[t["tab_sfx"], t["tab_music"]], 
+    default=t["tab_sfx"], 
     key="nav_tab"
 )
 
 search_kw = st.text_input("Search", placeholder=t["search_placeholder"], label_visibility="collapsed", key="main_search_input")
 st.button(t["btn_scan"], use_container_width=True)
 
-current_category = "sfx" if "SFX" in selected_tab_val else "music"
+current_category = "sfx" if selected_tab_val == t["tab_sfx"] else "music"
 
 # FUI 搜尋控制台 (已移除重複區塊，並加上獨特 Key)
 st.markdown("<div style='margin-top: 40px;'></div>", unsafe_allow_html=True)
