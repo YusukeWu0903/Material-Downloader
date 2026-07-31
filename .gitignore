@@ -1,16 +1,24 @@
-# 忽略虛擬環境 (檔案太多太碎，不需要上傳)
+# 1. 忽略虛擬環境與 Python 系統暫存檔 (絕對不上傳)
 my_envs/
+venv/
 __pycache__/
+*.pyc
 
-# 忽略機密設定檔 (包含 VIP Cookie，絕對不能外洩！)
+# 2. 忽略機密設定檔 (包含 VIP Cookie，絕對不能外洩！)
 Envato_Library/settings.json
+config.json
 
-# 忽略龐大的實體資料與暫存檔 (這些在每一台新電腦上都應該重新建立)
-Envato_Library/Audio/
-Envato_Library/Logs/
-Envato_Library/music_library.db
+# 3. 忽略本地的「完整版真實資料庫」與備份檔 (避免把幾萬筆的舊紀錄或機密推上網)
+Envato_Library/*_REAL.db
+Envato_Library/*.backup
+Envato_Library/music_library_cloud.db
+
+# 4. 忽略 SQLite 運作時產生的網路/暫存瑣碎檔案
 Envato_Library/music_library.db-wal
 Envato_Library/music_library.db-shm
+
+# 5. 忽略背景爬蟲與排程產生的暫存與日誌檔 (雲端展示不需要)
+Envato_Library/Logs/
 Envato_Library/*.log
 Envato_Library/*.lock
 Envato_Library/progress.json

@@ -353,6 +353,9 @@ def show_scheduler_panel():
 # ==========================================
 # 5. 側邊欄：智慧管理面板 
 # ==========================================
+# 💡 判斷當前系統是否部署在 Streamlit Cloud (雲端自動會有這個環境變數)
+IS_CLOUD_ENV = "STREAMLIT_RUNTIME" in os.environ
+
 with st.sidebar:
     st.markdown("""
     <style>
@@ -389,29 +392,34 @@ with st.sidebar:
                         st.rerun() 
                     else: st.error("❌ 驗證失敗。")
    
-    st.divider() 
-    st.header("🚀 背景任務控制台")
-    if "show_dialog" not in st.session_state: st.session_state.show_dialog = False
-    
-    progress_file_path = os.path.join(BASE_DIR, "progress.json")
-    btn_label = "⚙️ 進入背景抓取任務控制台"
-    if os.path.exists(progress_file_path):
-        try:
-            with open(progress_file_path, "r", encoding="utf-8") as f:
-                p_data = json.load(f)
-                if p_data.get("status") == "running": btn_label = f"⏳ 任務執行中 ({p_data.get('current', 0)}/{p_data.get('total', 0)})"
-        except: pass
+    # 💡 如果是本地電腦，才顯示爬蟲和排程按鈕；如果是 Streamlit 雲端，自動隱藏！
+    if not IS_CLOUD_ENV:
+        st.divider() 
+        st.header("🚀 背景任務控制台")
+        if "show_dialog" not in st.session_state: st.session_state.show_dialog = False
+        
+        progress_file_path = os.path.join(BASE_DIR, "progress.json")
+        btn_label = "⚙️ 進入背景抓取任務控制台"
+        if os.path.exists(progress_file_path):
+            try:
+                with open(progress_file_path, "r", encoding="utf-8") as f:
+                    p_data = json.load(f)
+                    if p_data.get("status") == "running": btn_label = f"⏳ 任務執行中 ({p_data.get('current', 0)}/{p_data.get('total', 0)})"
+            except: pass
 
-    if st.button(btn_label, use_container_width=True, type="primary" if "⏳" in btn_label else "secondary"):
-        st.session_state.show_dialog = True
-        st.rerun()
-    
-    st.divider()
-    st.header("⏰ 自動排程引擎")
-    sched_is_running = os.path.exists(os.path.join(BASE_DIR, "scheduler.pid"))
-    if st.button("⏳ 排程啟動中..." if sched_is_running else "⚙️ 進入排程控制台", use_container_width=True, type="primary" if sched_is_running else "secondary"):
-        st.session_state.show_sched_dialog = True
-        st.rerun()
+        if st.button(btn_label, use_container_width=True, type="primary" if "⏳" in btn_label else "secondary"):
+            st.session_state.show_dialog = True
+            st.rerun()
+        
+        st.divider()
+        st.header("⏰ 自動排程引擎")
+        sched_is_running = os.path.exists(os.path.join(BASE_DIR, "scheduler.pid"))
+        if st.button("⏳ 排程啟動中..." if sched_is_running else "⚙️ 進入排程控制台", use_container_width=True, type="primary" if sched_is_running else "secondary"):
+            st.session_state.show_sched_dialog = True
+            st.rerun()
+    else:
+        st.divider()
+        st.info("☁️ 目前為雲端展示模式，爬蟲與 AI 自動排程已鎖定。")
 
 # ==========================================
 # 6. 前端 UI 介面主畫面
