@@ -553,7 +553,11 @@ else:
     for idx_offset, (base_id, tracks) in enumerate(current_page_items):
         idx = start_idx + idx_offset # 讓前面的編號維持連續正確
         main_track = tracks[0] 
-        file_path_norm = os.path.normpath(main_track['file_path'])
+
+        # 💡 神級改造：不管資料庫以前記成 Z:\ 還是 C:\，我們只取「檔案名稱」，
+        # 並重新綁定回當前這台電腦真實的 Envato_Library/Audio 資料夾底下！
+        filename_only = os.path.basename(main_track['file_path'])
+        file_path_norm = os.path.join(BASE_DIR, "Audio", filename_only)
         
         zip_path = None
         current_dir = os.path.dirname(file_path_norm)
@@ -594,7 +598,8 @@ else:
                 """, unsafe_allow_html=True)
                 
             with col_player:
-                if os.path.exists(main_track['file_path']): st.audio(main_track['file_path'])
+                # 💡 修改 1：將試聽與判斷全部改成 file_path_norm
+                if os.path.exists(file_path_norm): st.audio(file_path_norm)
                 else: st.error("⚠️ DATA_NOT_FOUND")
                                 
             with col_action:
@@ -603,9 +608,10 @@ else:
                     with open(zip_path, "rb") as file:
                         st.download_button(label="💾 EXTRACT ZIP", data=file, file_name=f"{main_track['title']}.zip", mime="application/zip", key=f"dl_{base_id}", use_container_width=True)
                 else:
-                    if os.path.exists(main_track['file_path']):
-                        with open(main_track['file_path'], "rb") as file:
-                            file_ext = os.path.splitext(main_track['file_path'])[1]
+                    # 💡 修改 2：單曲下載按鈕也全面換成 file_path_norm
+                    if os.path.exists(file_path_norm):
+                        with open(file_path_norm, "rb") as file:
+                            file_ext = os.path.splitext(file_path_norm)[1]
                             st.download_button(label="💾 GET AUDIO", data=file, file_name=f"{main_track['title']}{file_ext}", mime=f"audio/{file_ext.replace('.', '')}", key=f"dl_single_{base_id}", use_container_width=True)
                             
         st.markdown('<div style="height: 1px; background: linear-gradient(90deg, transparent, #00f3ff, transparent); margin: 15px 0; opacity: 0.4;"></div>', unsafe_allow_html=True)
