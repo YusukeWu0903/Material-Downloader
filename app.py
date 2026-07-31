@@ -10,6 +10,58 @@ import pandas as pd
 from datetime import datetime
 
 # ==========================================
+# 0. 多語言字典設定 (i18n)
+# ==========================================
+LANG_DICTS = {
+    "zh": {
+        "title": "🎬 內部影音素材檢索庫",
+        "caption": "支援 AI 中文情境標籤搜尋，所有素材皆為本地端直接讀取。",
+        "sys_status": "ONLINE",
+        "music_db": "🎵 MUSIC.DB :",
+        "sfx_db": "🔊 SFX.DB :",
+        "vol_total": "📦 VOL.TOTAL :",
+        "recent_act": "📈 RECENT_ACTIVITY",
+        "no_data": "SYS.LOG // 無資料",
+        "select_type": "選擇素材類型",
+        "tab_sfx": "🔊 音效素材 (SFX)",
+        "tab_music": "🎵 音樂配樂 (Music)",
+        "target_search": "🔍 TARGET_SEARCH // 搜尋素材 (支援中文情境、曲風或 AI 標籤)",
+        "search_placeholder": "例如：科技感、懸疑、吉他...",
+        "btn_scan": "🚀 啟動掃描",
+        "query_results": "SYS.QUERY_RESULTS // 檢索結果",
+        "no_results": "找不到符合條件的素材，請嘗試其他關鍵字。",
+        "show_latest": "顯示最新抓取的資料...",
+        "sidebar_title": "⚙️ 系統狀態面板",
+        "cloud_mode": "☁️ 雲端展示模式運作中",
+        "cloud_info": "ℹ️ 本系統為動態檢索展示庫，爬蟲引擎與 AI 排程已於雲端環境安全鎖定。",
+        "lang_select": "🌐 Language / 語言"
+    },
+    "en": {
+        "title": "🎬 Internal Audio Assets Library",
+        "caption": "Supports AI scene tag search with direct local asset access.",
+        "sys_status": "ONLINE",
+        "music_db": "🎵 MUSIC.DB :",
+        "sfx_db": "🔊 SFX.DB :",
+        "vol_total": "📦 TOTAL VOL :",
+        "recent_act": "📈 RECENT_ACTIVITY",
+        "no_data": "SYS.LOG // NO_DATA",
+        "select_type": "Select Category",
+        "tab_sfx": "🔊 Sound Effects (SFX)",
+        "tab_music": "🎵 Background Music",
+        "target_search": "🔍 TARGET_SEARCH // Search Assets (Tags, Genres, AI Descriptions)",
+        "search_placeholder": "e.g., Sci-Fi, Suspense, Guitar...",
+        "btn_scan": "🚀 SEARCH",
+        "query_results": "SYS.QUERY_RESULTS // Search Results",
+        "no_results": "No assets found. Try other keywords.",
+        "show_latest": "Displaying latest assets...",
+        "sidebar_title": "⚙️ System Control",
+        "cloud_mode": "☁️ Cloud Demo Mode Active",
+        "cloud_info": "ℹ️ Running in cloud demo mode. Scraper and AI scheduler are disabled.",
+        "lang_select": "🌐 Language / 語言"
+    }
+}
+
+# ==========================================
 # 1. 系統路徑與基本設定
 # ==========================================
 # 取得目前 app.py 所在的資料夾
@@ -361,6 +413,22 @@ IS_CLOUD_ENV = (
 )
 
 with st.sidebar:
+    # 初始化語言 Session State
+    if "lang" not in st.session_state:
+        st.session_state.lang = "zh"
+
+    # 語言切換選單
+    selected_lang_label = st.selectbox(
+        "🌐 Language / 語言",
+        ["繁體中文", "English"],
+        index=0 if st.session_state.lang == "zh" else 1,
+        key="lang_selector"
+    )
+    
+    # 根據選擇更新 lang 狀態
+    st.session_state.lang = "zh" if selected_lang_label == "繁體中文" else "en"
+    t = LANG_DICTS[st.session_state.lang] # 快捷取得當前語言文字
+
     st.markdown("""
     <style>
         [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 { color: #00f3ff !important; text-shadow: 0 0 8px rgba(0, 243, 255, 0.5) !important; font-family: 'Orbitron', sans-serif !important; letter-spacing: 1px; }
@@ -430,8 +498,8 @@ with st.sidebar:
 # ==========================================
 # 6. 前端 UI 介面主畫面
 # ==========================================
-st.title("🎬 內部影音素材檢索庫")
-st.caption("支援 AI 中文情境標籤搜尋，所有素材皆為本地端直接讀取。")
+st.title(t["title"])
+st.caption(t["caption"])
 
 ENVATO_MUSIC_TOTAL, ENVATO_SFX_TOTAL = 1500000.0, 800000.0    
 stats = get_stats()
@@ -481,7 +549,16 @@ with col_log:
     """, unsafe_allow_html=True)
 
 st.write("")
-selected_tab_val = st.segmented_control("選擇素材類型", options=["🔊 音效素材 (SFX)", "🎵 音樂配樂 (Music)"], default="🔊 音效素材 (SFX)", key="nav_tab")
+selected_tab_val = st.segmented_control(
+    t["select_type"], 
+    options=[t["🔊 tab_sfx"], t["🎵 tab_music"]], 
+    default=t["🔊 tab_sfx"], 
+    key="nav_tab"
+)
+
+search_kw = st.text_input("Search", placeholder=t["search_placeholder"], label_visibility="collapsed", key="main_search_input")
+st.button(t["btn_scan"], use_container_width=True)
+
 current_category = "sfx" if "SFX" in selected_tab_val else "music"
 
 # FUI 搜尋控制台 (已移除重複區塊，並加上獨特 Key)
