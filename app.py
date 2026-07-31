@@ -353,8 +353,12 @@ def show_scheduler_panel():
 # ==========================================
 # 5. 側邊欄：智慧管理面板 
 # ==========================================
-# 💡 判斷當前系統是否部署在 Streamlit Cloud (雲端自動會有這個環境變數)
-IS_CLOUD_ENV = "STREAMLIT_RUNTIME" in os.environ
+# 💡 雙重判定：檢查 Streamlit Cloud 的官方環境變數，或伺服器主機名
+IS_CLOUD_ENV = (
+    "STREAMLIT_RUNTIME" in os.environ or 
+    "STREAMLIT_SERVER_GATHER_USAGE_STATS" in os.environ or
+    os.path.exists("/app")  # Streamlit Cloud 容器的固定根目錄
+)
 
 with st.sidebar:
     st.markdown("""
@@ -367,33 +371,38 @@ with st.sidebar:
     </style>
     """, unsafe_allow_html=True)
     
-    st.header("⚙️ 系統後台設定")
-    current_settings = load_settings()
-    old_cookie = current_settings.get("cookie", "").strip() 
+    st.header("⚙️ 系統狀態面板")
     
-    if "cookie_valid" not in st.session_state:
-        st.session_state.cookie_valid = check_cookie_validity(old_cookie)
+    # 💡 雲端模式下：完全隱藏 Cookie 設定與背景按鈕！
+    if IS_CLOUD_ENV:
+        st.success("☁️ 雲端展示模式運作中")
+        st.info("ℹ️ 本系統為動態檢索展示庫，爬蟲引擎與 AI 排程已於雲端環境安全鎖定。")
+    else:
+        # 🟢 本地端模式：才顯示完整的 Cookie 設定與爬蟲按鈕
+        current_settings = load_settings()
+        old_cookie = current_settings.get("cookie", "").strip() 
         
-    if st.session_state.cookie_valid: st.success("🟢 授權狀態：正常連線中")
-    else: st.error("🔴 授權狀態：已過期，請更新！")
-    
-    with st.expander("🔑 更新 Envato Cookie", expanded=not st.session_state.cookie_valid):
-        new_cookie = st.text_area("請貼上 Request Cookie 字串:", value=old_cookie, height=150)
-        if st.button("💾 儲存並驗證設定"):
-            input_cookie = new_cookie.strip()
-            if not input_cookie: st.warning("⚠️ Cookie 不能為空。")
-            elif input_cookie == old_cookie and st.session_state.cookie_valid: st.info("ℹ️ 無需更新。")
-            else:
-                with st.spinner("驗證憑證中..."):
-                    if check_cookie_validity(input_cookie):
-                        save_settings(input_cookie)
-                        st.session_state.cookie_valid = True 
-                        st.success("✅ 憑證已更新。")
-                        st.rerun() 
-                    else: st.error("❌ 驗證失敗。")
-   
-    # 💡 如果是本地電腦，才顯示爬蟲和排程按鈕；如果是 Streamlit 雲端，自動隱藏！
-    if not IS_CLOUD_ENV:
+        if "cookie_valid" not in st.session_state:
+            st.session_state.cookie_valid = check_cookie_validity(old_cookie)
+            
+        if st.session_state.cookie_valid: st.success("🟢 授權狀態：正常連線中")
+        else: st.error("🔴 授權狀態：已過期，請更新！")
+        
+        with st.expander("🔑 更新 Envato Cookie", expanded=not st.session_state.cookie_valid):
+            new_cookie = st.text_area("請貼上 Request Cookie 字串:", value=old_cookie, height=150)
+            if st.button("💾 儲存並驗證設定"):
+                input_cookie = new_cookie.strip()
+                if not input_cookie: st.warning("⚠️ Cookie 不能為空。")
+                elif input_cookie == old_cookie and st.session_state.cookie_valid: st.info("ℹ️ 無需更新。")
+                else:
+                    with st.spinner("驗證憑證中..."):
+                        if check_cookie_validity(input_cookie):
+                            save_settings(input_cookie)
+                            st.session_state.cookie_valid = True 
+                            st.success("✅ 憑證已更新。")
+                            st.rerun() 
+                        else: st.error("❌ 驗證失敗。")
+
         st.divider() 
         st.header("🚀 背景任務控制台")
         if "show_dialog" not in st.session_state: st.session_state.show_dialog = False
@@ -417,9 +426,6 @@ with st.sidebar:
         if st.button("⏳ 排程啟動中..." if sched_is_running else "⚙️ 進入排程控制台", use_container_width=True, type="primary" if sched_is_running else "secondary"):
             st.session_state.show_sched_dialog = True
             st.rerun()
-    else:
-        st.divider()
-        st.info("☁️ 目前為雲端展示模式，爬蟲與 AI 自動排程已鎖定。")
 
 # ==========================================
 # 6. 前端 UI 介面主畫面
