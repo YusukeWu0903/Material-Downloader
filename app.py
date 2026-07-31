@@ -556,18 +556,18 @@ selected_tab_val = st.segmented_control(
     key="nav_tab"
 )
 
-search_kw = st.text_input("Search", placeholder=t["search_placeholder"], label_visibility="collapsed", key="main_search_input")
-st.button(t["btn_scan"], use_container_width=True)
+current_category = "sfx" if "SFX" in selected_tab_val else "music"
 
-current_category = "sfx" if selected_tab_val == t["tab_sfx"] else "music"
-
-# FUI 搜尋控制台 (已移除重複區塊，並加上獨特 Key)
+# ==========================================
+# FUI 搜尋控制台 (維持雙欄排版 + 完美結合多國語言 t[...])
+# ==========================================
 st.markdown("<div style='margin-top: 40px;'></div>", unsafe_allow_html=True)
-st.markdown(f"<div style='color:#4DB8FF; font-size:13px; font-weight:bold; margin-bottom: 8px; letter-spacing: 1px;'>🔍 TARGET_SEARCH // 搜尋 {selected_tab_val.split(' ')[1]} (支援中文情境、曲風或 AI 標籤)</div>", unsafe_allow_html=True)
+st.markdown(f"<div style='color:#4DB8FF; font-size:13px; font-weight:bold; margin-bottom: 8px; letter-spacing: 1px;'>{t['target_search']}</div>", unsafe_allow_html=True)
 
 col_input, col_btn = st.columns([8, 2])
 with col_input:
-    search_kw = st.text_input("搜尋", placeholder="例如：科技感、懸疑、吉他...", label_visibility="collapsed", key="main_search_input")
+    # 💡 整份程式碼唯一保留的 main_search_input，並換成 t["search_placeholder"]
+    search_kw = st.text_input("Search", placeholder=t["search_placeholder"], label_visibility="collapsed", key="main_search_input")
 
 with col_btn:
     st.markdown('''
@@ -576,7 +576,7 @@ div[data-testid="column"]:nth-of-type(2) button { background: rgba(0, 243, 255, 
 div[data-testid="column"]:nth-of-type(2) button:hover { background: rgba(0, 243, 255, 0.2) !important; box-shadow: 0 0 15px #00f3ff !important; color: #fff !important; }
 </style>
     ''', unsafe_allow_html=True)
-    st.button("🚀 啟動掃描", use_container_width=True)
+    st.button(t["btn_scan"], use_container_width=True)
 
 st.markdown("""
 <div style="margin-top: 40px; border-bottom: 1px solid rgba(0,243,255,0.3); padding-bottom: 5px; margin-bottom: 20px;">
