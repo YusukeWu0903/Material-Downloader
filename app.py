@@ -551,8 +551,8 @@ with col_log:
 st.write("")
 selected_tab_val = st.segmented_control(
     t["select_type"], 
-    options=[t["🔊 tab_sfx"], t["🎵 tab_music"]], 
-    default=t["🔊 tab_sfx"], 
+    options=[t[" tab_sfx"], t[" tab_music"]], 
+    default=t[" tab_sfx"], 
     key="nav_tab"
 )
 
