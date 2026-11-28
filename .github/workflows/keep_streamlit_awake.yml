@@ -53,22 +53,35 @@ jobs:
                   )
                   print(f"Opened Streamlit library (HTTP {response.status if response else 'unknown'})")
 
-                  heading = page.get_by_role("heading", name=app_title, level=1)
-                  search = page.get_by_role("textbox", name="Search", exact=True)
-                  wake = page.get_by_role("button", name=wake_label).first
+                  app_frame = 'iframe[title="streamlitApp"]'
                   clicked_wake = False
                   deadline = time.monotonic() + 180
 
                   while time.monotonic() < deadline:
-                      if page.get_by_test_id("stException").first.is_visible():
-                          raise RuntimeError("Streamlit reported an application error")
-                      if heading.is_visible() and search.is_visible():
+                      # Community Cloud can render the app inside its hosting shell.
+                      surfaces = [page]
+                      if page.locator(app_frame).count():
+                          surfaces.append(page.frame_locator(app_frame))
+
+                      ready = False
+                      for surface in surfaces:
+                          if surface.get_by_test_id("stException").first.is_visible():
+                              raise RuntimeError("Streamlit reported an application error")
+                          heading = surface.get_by_role("heading", name=app_title, level=1)
+                          search = surface.get_by_role("textbox", name="Search", exact=True)
+                          if heading.is_visible() and search.is_visible():
+                              ready = True
+                              break
+                          wake = surface.get_by_role("button", name=wake_label).first
+                          if not clicked_wake and wake.is_visible():
+                              wake.click(timeout=10_000)
+                              clicked_wake = True
+                              print("Clicked the Streamlit wake button")
+                              break
+
+                      if ready:
                           print(f"Library and search field are ready; clicked wake: {clicked_wake}")
                           break
-                      if not clicked_wake and wake.is_visible():
-                          wake.click(timeout=10_000)
-                          clicked_wake = True
-                          print("Clicked the Streamlit wake button")
                       page.wait_for_timeout(2_000)
                   else:
                       raise RuntimeError(
